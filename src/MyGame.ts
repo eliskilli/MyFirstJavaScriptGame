@@ -1,4 +1,5 @@
 import { Game, GameFramework } from "./index.js";
+import { updateMovement } from "./movement.js";
 
 const WIDTH = 800;
 const HEIGHT = 600;
@@ -26,24 +27,7 @@ class FlyingObject {
     }
 
     update(deltaTime: number): void {
-        this.x += this.vx * deltaTime;
-        this.y += this.vy * deltaTime;
-
-        if (this.x <= 0) {
-            this.x = 0;
-            this.vx = Math.abs(this.vx);
-        } else if (this.x + this.size >= WIDTH) {
-            this.x = WIDTH - this.size;
-            this.vx = -Math.abs(this.vx);
-        }
-
-        if (this.y <= 0) {
-            this.y = 0;
-            this.vy = Math.abs(this.vy);
-        } else if (this.y + this.size >= HEIGHT) {
-            this.y = HEIGHT - this.size;
-            this.vy = -Math.abs(this.vy);
-        }
+        updateMovement(this, deltaTime, WIDTH, HEIGHT);
     }
 
     render(ctx: CanvasRenderingContext2D): void {
